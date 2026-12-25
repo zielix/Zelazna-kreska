@@ -1,0 +1,40 @@
+name: Wersja na Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - name: Test ze zrodel
+        run: python main.py --test
+      - name: Budowa exe
+        run: pyinstaller --onefile --windowed --name ZelaznaKreska --add-data "kreska/assets;kreska/assets" main.py
+      - name: Test gotowego exe
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse test-zrzuty
+          $p = Start-Process dist\ZelaznaKreska.exe -ArgumentList "--test" -PassThru -Wait
+          if (Test-Path dist\blad.txt) { Get-Content dist\blad.txt }
+          Get-Content test-zrzuty\wynik.txt
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZelaznaKreska-Windows
+          path: dist/ZelaznaKreska.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-zrzuty
+          path: test-zrzuty

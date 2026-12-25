@@ -379,7 +379,10 @@ class App:
     def __init__(self):
         pygame.init()
         pygame.display.set_caption(TITLE)
-        self.window = pygame.display.set_mode((W, H), pygame.SCALED | pygame.RESIZABLE)
+        try:
+            self.window = pygame.display.set_mode((W, H), pygame.SCALED | pygame.RESIZABLE)
+        except pygame.error:      # stary sterownik grafiki: zwykłe okno
+            self.window = pygame.display.set_mode((W, H))
         pygame.display.set_icon(ink.weapon_icon("kura", WHITE, 32))
         self.clock = pygame.time.Clock()
         self.sound = Sound()
