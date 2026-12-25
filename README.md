@@ -4,13 +4,21 @@ Komiksowa, turowa bitwa czołgów na zniszczalnej planszy 2D. Napisana w całoś
 
 ![Menu](docs/menu.jpg)
 
-## Uruchomienie
+## Uruchomienie na Windowsie
+
+1. Zainstaluj Pythona z [python.org](https://www.python.org/downloads/) i zaznacz „Add python.exe to PATH”.
+2. Pobierz repo (Code → Download ZIP) i **rozpakuj** je.
+3. Kliknij dwukrotnie `GRAJ.bat`. Za pierwszym razem sam pobierze bibliotekę.
+
+Gdy gra się zatrzyma, opis błędu znajdziesz w pliku `blad.txt`.
+
+## Uruchomienie z terminala
 
 Potrzebny jest Python 3.9 lub nowszy.
 
 ```
-git clone https://github.com/zielix/zelazna-kreska.git
-cd zelazna-kreska
+git clone https://github.com/zielix/Zelazna-kreska.git
+cd Zelazna-kreska
 pip install -r requirements.txt
 python main.py
 ```

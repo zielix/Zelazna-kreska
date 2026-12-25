@@ -30,8 +30,7 @@ def report_crash():
     import os
     import traceback
     info = traceback.format_exc()
-    base = sys.executable if getattr(sys, "frozen", False) else __file__
-    path = os.path.join(os.path.dirname(os.path.abspath(base)), "blad.txt")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blad.txt")
     try:
         with open(path, "w", encoding="utf-8") as f:
             f.write(info)

@@ -4,8 +4,5 @@ __pycache__/
 venv/
 .idea/
 .vscode/
-build/
-dist/
-*.spec
 test-zrzuty/
 blad.txt
